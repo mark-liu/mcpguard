@@ -427,7 +427,6 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 name = "mcpguard"
 version = "0.4.4"
 dependencies = [
- "aho-corasick",
  "anyhow",
  "chrono",
  "clap",
@@ -441,8 +440,6 @@ dependencies = [
  "sha2",
  "signal-hook",
  "tempfile",
- "unicode-general-category",
- "unicode-normalization",
 ]
 
 [[package]]

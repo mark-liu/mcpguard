@@ -14,18 +14,10 @@ name = "mcpguard"
 path = "src/main.rs"
 
 [dependencies]
+# Scan engine, pattern table and fold live in guard-core (shared with webguard).
 guard-core = { path = "../guard-core" }
-# Scan engine: ASCII case-insensitive literal matching with stable byte offsets
-# (see SPEC §5.1 — aho-corasick avoids the lower-then-slice panic trap).
-aho-corasick = "1"
+# Pattern regex display in `explain`.
 regex = "1"
-# Complete Unicode general-category lookup (O(1) table) for strip_invisible's
-# Cf-format-char removal — matches Go's unicode.In(r, unicode.Cf) exactly. A
-# hand-rolled range table drifts from the real category and leaves Cf chars
-# (e.g. U+0890) un-stripped, which is a detection-evasion gap (SPEC §5.3).
-unicode-general-category = "1"
-# NFKC for the fold pass: fullwidth / compatibility forms must match their ASCII spelling.
-unicode-normalization = "0.1"
 # serde_json with preserve_order keeps JSON-RPC object key order closest to the
 # original payload on re-marshal (SPEC §5.6). serde_yaml for config.
 serde = { version = "1", features = ["derive"] }
