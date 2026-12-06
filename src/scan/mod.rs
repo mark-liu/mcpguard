@@ -1,6 +1,6 @@
 pub mod enforce;
-pub mod engine;
+pub use guard_core::engine;
 pub mod extract;
-pub mod patterns;
+pub use guard_core::patterns;
 pub mod redact;
 pub mod report;
