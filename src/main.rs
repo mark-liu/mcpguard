@@ -5,6 +5,9 @@ mod config;
 mod proxy;
 mod scan;
 
+#[cfg(test)]
+mod golden_dump;
+
 use std::process;
 
 // Sourced from Cargo.toml so a release bump cannot leave the binary
