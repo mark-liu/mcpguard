@@ -222,7 +222,7 @@ mod tests {
         for sens in ["low", "medium", "high"] {
             let engine = Engine::new(sens);
             for p in crate::scan::patterns::all_patterns() {
-                let r = engine.scan(&marker(Kind::Span, &BTreeSet::from([p.id])));
+                let r = engine.scan(&marker(Kind::Span, &BTreeSet::from([&*p.id])));
                 assert!(r.matches.is_empty(), "{}: {:?}", p.id, r.matches);
             }
         }

@@ -156,12 +156,8 @@ pub fn load(path: &str) -> Result<Config> {
     // here would silently disable nothing, which is the same failure mode the
     // action/sensitivity checks above exist to prevent -- except worse,
     // because the operator believes a noisy detector is off when it is not.
-    let known: std::collections::HashSet<&str> = crate::scan::patterns::all_patterns()
-        .iter()
-        .map(|p| p.id)
-        .collect();
     for id in &cfg.scan.allow.patterns {
-        if !known.contains(id.as_str()) {
+        if crate::scan::patterns::pattern_by_id(id).is_none() {
             bail!(
                 "unknown pattern id {:?} in scan.allow.patterns: no such detector",
                 id

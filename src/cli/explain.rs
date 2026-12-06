@@ -30,7 +30,7 @@ pub fn run_explain(args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Wri
         p.id, p.category, p.severity, type_name
     );
     let _ = writeln!(stdout, "  pattern: {}", p.value);
-    if let Some(r) = rationale_for(p.category) {
+    if let Some(r) = rationale_for(&p.category) {
         let _ = writeln!(stdout, "  rationale: {}", r);
     }
     0

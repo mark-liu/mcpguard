@@ -15,7 +15,7 @@ mod contract {
 
     #[test]
     fn pattern_table_is_57_unique_ids() {
-        let ids: HashSet<_> = all_patterns().iter().map(|p| p.id).collect();
+        let ids: HashSet<_> = all_patterns().into_iter().map(|p| p.id).collect();
         assert_eq!((all_patterns().len(), ids.len()), (57, 57));
     }
 
