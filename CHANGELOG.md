@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 - 2026-12-07
+
+### Changed - the scan engine moved to the shared guard-core crate
+
+The pattern table, Unicode fold and matcher now come from guard-core v0.1.0,
+shared with webguard. No behaviour change: scan and redaction output is
+byte-identical to 0.4.4 on the golden set and on the fuzz corpus.
+
 ## 0.4.4 - 2026-10-10
 
 ### Fixed - hook fails closed in block and redact mode
