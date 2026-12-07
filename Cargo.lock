@@ -298,6 +298,7 @@ dependencies = [
 [[package]]
 name = "guard-core"
 version = "0.1.0"
+source = "git+https://github.com/mark-liu/guard-core?tag=v0.1.0#f67aaf07d5a2d38ce3f016a1f48cd775c76740d1"
 dependencies = [
  "aho-corasick",
  "regex",

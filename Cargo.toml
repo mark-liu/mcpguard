@@ -15,7 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 # Scan engine, pattern table and fold live in guard-core (shared with webguard).
-guard-core = { path = "../guard-core" }
+guard-core = { git = "https://github.com/mark-liu/guard-core", tag = "v0.1.0" }
 # Pattern regex display in `explain`.
 regex = "1"
 # serde_json with preserve_order keeps JSON-RPC object key order closest to the
